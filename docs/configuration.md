@@ -62,4 +62,4 @@ Each inner list is one prompt. A working session counts as waiting while **all**
 
 ## Uninstall
 
-Delete `clgrid.exe` and `%LOCALAPPDATA%\clgrid`. If you installed it with Cargo, run `cargo uninstall clgrid`. Your Claude Code settings were never changed.
+Delete `%LOCALAPPDATA%\Microsoft\WindowsApps\clgrid.exe` and the folder `%LOCALAPPDATA%\clgrid`. If you installed it with Cargo, run `cargo uninstall clgrid`. Your Claude Code settings were never changed.
