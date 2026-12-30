@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://github.com/gabsalvo/clgrid/stargazers"><img src="https://img.shields.io/github/stars/gabsalvo/clgrid?style=flat&color=ffd646" alt="GitHub stars"></a>
-  <a href="https://github.com/gabsalvo/clgrid/actions/workflows/ci.yml"><img src="https://github.com/gabsalvo/clgrid/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/gabsalvo/clgrid/releases/latest"><img src="https://img.shields.io/github/v/release/gabsalvo/clgrid?color=3fb950" alt="Latest release"></a>
+  <a href="https://github.com/gabsalvo/clgrid/actions/workflows/ci.yml"><img src="https://github.com/gabsalvo/clgrid/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/gabsalvo/clgrid/releases/latest"><img src="https://img.shields.io/github/v/release/gabsalvo/clgrid?label=release&color=3fb950" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-58a6ff" alt="MIT license"></a>
 </p>
 
