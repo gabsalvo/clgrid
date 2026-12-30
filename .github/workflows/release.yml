@@ -6,6 +6,9 @@ on:
 permissions:
   contents: write
 
+env:
+  RUSTUP_TOOLCHAIN: "1.94.1"
+
 jobs:
   release:
     runs-on: windows-latest
@@ -15,7 +18,7 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v7
-      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: rustup toolchain install 1.94.1 --profile minimal
       - run: cargo test --locked
       - run: cargo build --release --locked --bin clgrid
       - name: Check that the tag matches the version

@@ -164,13 +164,11 @@ pub fn apply(prev: &SessionState, event: &str, input: &serde_json::Value, now_ms
                 clear_agent(&mut s, agent);
             }
         }
-        "SessionEnd" => {
-            if !matches!(text("reason"), Some("clear" | "resume")) {
-                s.ended = true;
-                s.pending.clear();
-                if prev.status != Status::Error {
-                    target = Some(Status::Idle);
-                }
+        "SessionEnd" if !matches!(text("reason"), Some("clear" | "resume")) => {
+            s.ended = true;
+            s.pending.clear();
+            if prev.status != Status::Error {
+                target = Some(Status::Idle);
             }
         }
         _ => {}
