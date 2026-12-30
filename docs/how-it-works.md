@@ -16,7 +16,7 @@ Each session is an ordinary interactive `claude.exe` in a Windows pseudo-termina
 - `CLAUDE_CONFIG_DIR`, if the profile has one
 - `CLAUDE_CODE_NO_FLICKER=1`, Claude Code's fullscreen renderer, which keeps memory flat in long conversations
 
-clgrid follows each session's output with the `vt100` crate, so it always knows what is on that screen. Opening a tile paints that screen once and then passes bytes straight through in both directions. The only key it takes is `F12`.
+clgrid follows each session's output with the `vt100` crate, so it always knows what is on that screen. Opening a tile paints that screen once and then passes bytes straight through in both directions. The only keys it takes are `Ctrl+Q` and `F12`.
 
 ## Status
 
@@ -39,7 +39,7 @@ Every 4 seconds a background thread adds up the memory of each session and its c
 |---|---|
 | `app.rs` | Event loop, keys, dialogs |
 | `session.rs` | One Claude Code process in a pseudo-terminal |
-| `vtscan.rs` | Finds `F12` in the input, and tracks terminal modes in the output |
+| `vtscan.rs` | Finds `Ctrl+Q` and `F12` in the input, and tracks terminal modes in the output |
 | `console.rs` | Raw Windows console input and output |
 | `hook.rs`, `state.rs` | From hook events to state files |
 | `ui.rs` | Layout and drawing, with no input or output of its own |

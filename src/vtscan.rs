@@ -112,7 +112,8 @@ pub struct Typed {
     pub redraw: bool,
 }
 
-/// Splits keyboard input for an attached session. Everything passes through except F12.
+/// Splits keyboard input for an attached session. Everything passes through except the
+/// detach keys, Ctrl+Q and F12. Many laptops use F12 for something else.
 #[derive(Default)]
 pub struct InputScan {
     /// An unfinished key sequence.
@@ -151,24 +152,24 @@ impl InputScan {
                 let end = i + 2 + len + 1;
                 let (params, last) = (&buf[i + 2..end - 1], buf[end - 1]);
                 match (params, last) {
-                    (b"24", b'~') if !self.pasting => {
+                    (b"24", b'~') | (b"113;5", b'u') if !self.pasting => {
                         out.detach = true;
                         return out;
                     }
                     (b"200", b'~') => self.pasting = true,
                     (b"201", b'~') => self.pasting = false,
                     (_, b'_') => match win32_key(params) {
-                        Some((123, true, false)) => {
+                        Some((123, true, 0) | (81, true, CTRL)) => {
                             out.detach = true;
                             return out;
                         }
                         // The matching key-up, which can arrive right after an attach.
-                        Some((123, false, false)) => {
+                        Some((123, false, 0) | (81, false, CTRL)) => {
                             i = end;
                             continue;
                         }
                         Some((13 | 27 | 48..=57 | 96..=105, true, _)) => out.answer_key = true,
-                        Some((76, true, true)) => out.redraw = true,
+                        Some((76, true, CTRL)) => out.redraw = true,
                         _ => {}
                     },
                     _ => {}
@@ -179,6 +180,10 @@ impl InputScan {
             }
             if !self.pasting {
                 match buf[i] {
+                    0x11 => {
+                        out.detach = true;
+                        return out;
+                    }
                     b'\r' | b'0'..=b'9' => out.answer_key = true,
                     0x0c => out.redraw = true,
                     _ => {}
@@ -248,14 +253,23 @@ fn is_partial_record(b: &[u8]) -> bool {
     }
 }
 
-/// Parses win32-input-mode `Vk;Sc;Uc;Kd;Cs;Rc` into (virtual key, is down, has Ctrl/Alt/Shift).
-fn win32_key(params: &[u8]) -> Option<(u32, bool, bool)> {
+const CTRL: u32 = 1;
+
+/// Parses win32-input-mode `Vk;Sc;Uc;Kd;Cs;Rc` into virtual key, is down, and modifiers:
+/// 0 for none, `CTRL` for Ctrl alone, 2 for anything else. AltGr is Ctrl+Alt, so it is not `CTRL`.
+fn win32_key(params: &[u8]) -> Option<(u32, bool, u32)> {
     let text = std::str::from_utf8(params).ok()?;
     let mut n = text.split(';').map(|p| p.parse::<u32>().unwrap_or(0));
     let vk = n.next()?;
     let (_scan, _char) = (n.next(), n.next());
     let down = n.next().unwrap_or(0) == 1;
-    let mods = n.next().unwrap_or(0) & 0x1f != 0;
+    let state = n.next().unwrap_or(0);
+    let (ctrl, alt_shift) = (state & 0x0c != 0, state & 0x13 != 0);
+    let mods = match (ctrl, alt_shift) {
+        (false, false) => 0,
+        (true, false) => CTRL,
+        _ => 2,
+    };
     Some((vk, down, mods))
 }
 
@@ -287,6 +301,23 @@ mod tests {
         for seq in [&b"\x1b[24;2~"[..], b"\x1b[23~", b"\x1b[123;88;0;1;16;1_"] {
             let t = InputScan::default().feed(seq);
             assert!(!t.detach);
+            assert_eq!(t.forward, seq);
+        }
+    }
+
+    #[test]
+    fn ctrl_q_detaches_in_every_encoding() {
+        // Plain, left Ctrl, right Ctrl with Num Lock, and the kitty protocol.
+        for seq in [&b"\x11"[..], b"\x1b[81;16;17;1;8;1_", b"\x1b[81;16;17;1;36;1_", b"\x1b[113;5u"] {
+            let t = InputScan::default().feed(seq);
+            assert!(t.detach && t.forward.is_empty(), "{seq:?}");
+        }
+        assert!(InputScan::default().feed(&wrapped("\x11")).detach);
+        // q, Shift+Q, AltGr+Q (which types @ on some keyboards) and pasted text belong to the session.
+        let paste = b"\x1b[200~a\x11b\x1b[201~";
+        for seq in [&b"q"[..], b"\x1b[81;16;81;1;16;1_", b"\x1b[81;16;64;1;9;1_", paste] {
+            let t = InputScan::default().feed(seq);
+            assert!(!t.detach, "{seq:?}");
             assert_eq!(t.forward, seq);
         }
     }

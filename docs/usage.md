@@ -32,9 +32,9 @@ The number at the bottom of a tile is the memory of that session and everything 
 
 ## Open a session and come back
 
-Press the slot's key or click its tile. Everything you type goes to Claude Code unchanged, except `F12`, which brings you back to the grid. `Shift+F12` still reaches the session.
+Press the slot's key or click its tile. Everything you type goes to Claude Code unchanged, except `Ctrl+Q` and `F12`, which both bring you back to the grid.
 
-`w` opens the session that has waited longest. Press `F12` and then `w` again for the next one.
+`w` opens the session that has waited longest. Press `Ctrl+Q` and then `w` again for the next one.
 
 ## Restart a session
 
@@ -52,8 +52,8 @@ Long sessions can use a lot of memory. Select an idle one with the arrow keys, t
 |---|---|
 | `clgrid is already running` | Only one can run at a time. Look for it in another window |
 | `claude.exe is not on PATH` | Check that `claude --version` works in the same terminal |
-| Leftover characters on the screen | `Ctrl+L`, or `F12` and open the tile again |
-| `F12` does nothing | A keyboard may need `Fn+F12`. Also check that no other program uses it |
+| Leftover characters on the screen | `Ctrl+L`, or `Ctrl+Q` and open the tile again |
+| `F12` opens something else | Use `Ctrl+Q`. Many laptops give `F12` a job of its own |
 | A plugin's prompt is shown as `BUSY` | Add its text to [`screen-prompts.json`](configuration.md#prompts-from-plugins) |
 
 Still stuck? [Open an issue](https://github.com/gabsalvo/clgrid/issues/new/choose) with your Windows Terminal and Claude Code versions.

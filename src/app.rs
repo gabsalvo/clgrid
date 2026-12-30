@@ -304,7 +304,7 @@ impl App {
         Ok(())
     }
 
-    /// Full-screen view of one session, until F12 or the session ends.
+    /// Full-screen view of one session, until Ctrl+Q, F12 or the end of the session.
     fn attached(&mut self, slot: usize) -> Result<()> {
         self.selected = slot;
         execute!(stdout(), event::DisableMouseCapture, event::DisableBracketedPaste, cursor::Show)?;

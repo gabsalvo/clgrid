@@ -102,6 +102,7 @@ impl Term {
 }
 
 const F12: &str = "\x1b[24~";
+const CTRL_Q: &str = "\x11";
 
 fn home() -> tempfile::TempDir {
     let dir = tempfile::tempdir().unwrap();
@@ -131,7 +132,7 @@ fn two_sessions_attach_wait_answer_and_detach() {
     t.expect("cfg-two");
     t.send("caffè 漢\r");
     t.expect("got: caffè 漢");
-    t.send(F12);
+    t.send(CTRL_Q);
     t.expect("[1] claude-one");
     assert!(!t.text().contains("got:"), "session text left on the grid:\n{}", t.text());
 
@@ -148,7 +149,7 @@ fn two_sessions_attach_wait_answer_and_detach() {
     t.expect("Allow? y/n");
     t.send("y\r");
     t.expect("allowed");
-    t.send(F12);
+    t.send(CTRL_Q);
     t.wait_until("wait cleared", |s| s.contains("[2]") && !s.contains("WAIT:"));
 
     // A multi-select question.
@@ -162,7 +163,7 @@ fn two_sessions_attach_wait_answer_and_detach() {
     t.expect("Pick some");
     t.send("1,3\r");
     t.expect("picked 1,3");
-    t.send(F12);
+    t.send(CTRL_Q);
     t.wait_until("wait cleared", |s| s.contains("[1]") && !s.contains("WAIT:"));
 
     // A plugin's own prompt, which no hook reports. It is found through screen-prompts.json.
@@ -177,7 +178,7 @@ fn two_sessions_attach_wait_answer_and_detach() {
     t.expect("waiting on your answer");
     t.send("\r");
     t.expect("ran it");
-    t.send(F12);
+    t.send(CTRL_Q);
     t.wait_until("wait cleared", |s| s.contains("[1]") && !s.contains("WAIT:"));
     t.quit();
 }
@@ -205,7 +206,7 @@ fn restart_and_relaunch_resume_the_exact_session() {
     t.send("1");
     t.expect(&format!("session resumed {id}"));
     t.expect("cfg-two");
-    t.send(F12);
+    t.send(CTRL_Q);
     t.expect("claude-two");
     t.quit();
 
@@ -238,7 +239,7 @@ fn resizing_keeps_every_slot_on_screen_and_reaches_the_session() {
     t.send("1");
     t.send("size\r");
     t.expect("size 160x45");
-    t.send(F12);
+    t.send(CTRL_Q);
     t.expect("[b]");
     t.quit();
 }
@@ -285,7 +286,7 @@ fn real_claude_question_and_restart() {
         std::thread::sleep(Duration::from_millis(700));
     }
     step("answered");
-    t.send(F12);
+    t.send(CTRL_Q);
     t.expect("[2] claude-real");
     let end = Instant::now() + Duration::from_secs(45);
     while !t.text().contains("FINISHED") && Instant::now() < end {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- `Ctrl+Q` returns to the grid. `F12` still works, but many laptops use it for something else
+
 ## 0.1.0
 
 First release.

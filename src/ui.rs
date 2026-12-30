@@ -13,7 +13,7 @@ const FOOTER: &str = "1-9 0 a b open · w next waiting · n new · r restart · 
 
 const HELP: [(&str, &str); 11] = [
     ("1-9 0 a b", "open that session"),
-    ("F12", "detach: return to the grid"),
+    ("Ctrl+Q or F12", "return to the grid from a session"),
     ("w", "go to the next waiting session"),
     ("n", "new session"),
     ("r", "restart session"),

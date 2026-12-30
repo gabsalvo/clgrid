@@ -59,20 +59,20 @@ Press `n`. Press `Tab`, type or paste your project's folder, and press `Enter`.
 
 Press `1` to open the first tile. This is normal Claude Code, full screen, so type your request as usual.
 
-Press **`F12`** to go back to the grid. Claude keeps working. Repeat steps 3 and 4 for your other projects.
+Press **`Ctrl+Q`** to go back to the grid. Claude keeps working. Repeat steps 3 and 4 for your other projects.
 
 ### 5. Answer when a tile turns yellow
 
-Press **`w`**. It opens the session that has waited longest. Answer it the way you always do, then press `F12`.
+Press **`w`**. It opens the session that has waited longest. Answer it the way you always do, then press `Ctrl+Q`.
 
-**That is the whole loop: `n` to start, `F12` to step back, `w` to answer.**
+**That is the whole loop: `n` to start, `Ctrl+Q` to step back, `w` to answer.**
 
 ## Keys
 
 | Key | What it does |
 |---|---|
 | `1`–`9` `0` `a` `b` | Open that slot full screen. Clicking a tile works too |
-| `F12` | Back to the grid. The session keeps running |
+| `Ctrl+Q` or `F12` | Back to the grid. The session keeps running |
 | `w` | Open the session that has waited longest. Press again for the next one |
 | `n` | New session |
 | `r` | Restart the selected idle session in the same conversation |
