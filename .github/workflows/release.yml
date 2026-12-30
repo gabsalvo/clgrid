@@ -1,0 +1,29 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --locked
+      - run: cargo build --release --locked --bin clgrid
+      - name: Check that the tag matches the version
+        run: test "$(target/release/clgrid.exe --version)" = "clgrid ${GITHUB_REF_NAME#v}"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd target/release
+          sha256sum clgrid.exe > clgrid.exe.sha256
+          gh release create "$GITHUB_REF_NAME" clgrid.exe clgrid.exe.sha256 --repo "$GITHUB_REPOSITORY" --title "clgrid $GITHUB_REF_NAME" --generate-notes
